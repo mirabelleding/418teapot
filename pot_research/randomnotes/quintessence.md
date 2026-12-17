@@ -20,3 +20,24 @@ elapsed = timeit(
 
 print(elapsed)
 ```
+```bash
+# Custom tree command
+tree() {
+    if [[ "$1" == "--clean" ]]; then
+        shift
+        command tree --gitignore -I '.git|.venv|__pycache__|.pytest_cache|.ruff_cache|*.egg-info|build|dist' "$@"
+    else
+        command tree "$@"
+    fi
+}
+
+# Custom Ruff command
+ruff() {
+    if [[ "$1" == "--sort-import" ]]; then
+        shift
+        command ruff check --select I --fix "$@"
+    else
+        command ruff "$@"
+    fi
+}
+```
