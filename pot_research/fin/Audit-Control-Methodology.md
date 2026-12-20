@@ -24,7 +24,7 @@ Independent computational verification framework implemented as a Python library
     - [5.1 Input data validation](#51-input-data-validation)
     - [5.2 Data transformation verification](#52-data-transformation-verification)
     - [5.3 Model implementation verification](#53-model-implementation-verification)
-        - [Decision tree reconstruction and verification](#decision-tree-reconstruction-and-verification)
+         - [5.3.1 Decision tree reconstruction and verification](#531-decision-tree-reconstruction-and-verification)
     - [5.4 Financial calculation verification](#54-financial-calculation-verification)
     - [5.5 General Ledger reconciliation](#55-general-ledger-reconciliation)
     - [5.6 Instrument Fact Report (IFR)](#56-instrument-fact-report-ifr)
@@ -201,16 +201,23 @@ This is distinct from assessing the model's statistical validity, predictive per
 | MDL-07 | Independent inference | Compare production outputs with independently calculated scores, probabilities or other risk parameters. |
 | MDL-08 | Post-model adjustments | Verify prescribed transformations, overrides, calibrations, floors and caps, where applicable. |
 
-#### Decision tree reconstruction and verification
+###  5.3.1 Decision tree reconstruction and verification
 
 >**Design Philosophy:**<br>
 > Model reconstruction without model training.
 
-When a fitted decision tree, originally represented using native node structures with C-level pointer-based traversal in [`sklearn/tree/_tree.pyx`](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx)'s Cython implementation, is exported into a flattened configuration table, reconstruct its decision hierarchy and restore its computational representation for independent inference.
+When a fitted decision tree, originally represented using native node
+structures with C-level pointer-based traversal in [`sklearn/tree/_tree.pyx`](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx)'s
+Cython implementation, is exported into a flattened configuration table,
+its decision rules may be preserved without its native computational
+structure. Reconstruct its decision hierarchy and restore its native
+tree representation to enable independent inference through **native tree
+traversal**, rather than performing repeated row-wise `DataFrame` iterations
+and nested conditional rule evaluations during inference.
 
 Where the reconstructed hierarchy is compatible with `scikit-learn`'s tree representation, directly instantiate its internal [`sklearn.tree._tree.Tree`](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx#L691-L1533) class. This enables native tree traversal without model retraining, reproducing its mathematical mechanisms rather than duplicating the production implementation logic.
 
-##### Reconstruction architecture
+#### Reconstruction architecture
 
 ```mermaid
 flowchart TD
@@ -241,7 +248,7 @@ The reconstruction process comprises:
 5. Construct the internal tree representation and instantiate the `Tree` object.
 6. Perform independent inference using `scikit-learn`'s native tree traversal mechanism.
 
-##### Internal tree representation
+#### Internal tree representation
 
 `Scikit-learn` represents a fitted decision tree through indexed node structures and associated prediction values. Its internal tree object exposes the following attributes:
 
@@ -260,7 +267,7 @@ The reconstruction process comprises:
 
 The indexed node representation encodes the topology and computational structure of the fitted model, enabling selective traversal from the root node to a terminal node.
 
-##### Native tree instantiation
+#### Native tree instantiation
 
 The reconstructed hierarchy can be converted into the internal state required by `scikit-learn`'s [`Tree`]((https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx#L691-L1533)) class.
 
@@ -282,13 +289,13 @@ The reconstructed state must conform to the internal schema of the installed `sc
 
 No call to `fit()` is required when the complete and valid inference state can be reconstructed. The process restores an existing fitted model rather than learning its structure or parameters from training data.
 
-##### Implementation considerations
+#### Implementation considerations
 
 As `Tree` is an internal `scikit-learn` class, its version, state representation and numerical conventions must be controlled to ensure compatibility and reproducibility; therefore the minor release (`==X.Y.*`) in `pyproject.toml` must be pinned and the exact resolved patch version in the dependency lockfile retained.
 
 Where the configuration does not preserve sufficient structural information, or its decision semantics cannot be faithfully represented by `scikit-learn`'s internal tree structure, implement and validate the specified decision-table semantics directly.
 
-##### Model verification
+#### Model verification
 
 1. Select the corresponding model and configuration versions.
 2. Construct test inputs covering decision paths, threshold boundaries, missing values and exceptional conditions.
