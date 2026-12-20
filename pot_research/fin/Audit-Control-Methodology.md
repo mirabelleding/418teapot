@@ -11,45 +11,45 @@ Independent computational verification framework implemented as a Python library
 > - Does the system produce consistent and reproducible results?
 > - Do existing application controls effectively prevent or detect discrepancies?
 
-## Table of contents
+## Table of Contents
 
 - [1. Purpose](#1-purpose)
-- [2. Scope of verification](#2-scope-of-verification)
-- [3. Verification architecture](#3-verification-architecture)
-    - [3.1 Independent computational verification](#31-independent-computational-verification)
-    - [3.2 Verification layers](#32-verification-layers)
-    - [3.3 Independence and reference quality](#33-independence-and-reference-quality)
-- [4. Verification methodologies](#4-verification-methodologies)
-- [5. Control catalogue](#5-control-catalogue)
-    - [5.1 Input data validation](#51-input-data-validation)
-    - [5.2 Data transformation verification](#52-data-transformation-verification)
-    - [5.3 Model implementation verification](#53-model-implementation-verification)
-         - [5.3.1 Decision tree reconstruction and verification](#531-decision-tree-reconstruction-and-verification)
-    - [5.4 Financial calculation verification](#54-financial-calculation-verification)
-    - [5.5 General Ledger reconciliation](#55-general-ledger-reconciliation)
+- [2. Scope of Verification](#2-scope-of-verification)
+- [3. Verification Architecture](#3-verification-architecture)
+    - [3.1 Independent Computational Verification](#31-independent-computational-verification)
+    - [3.2 Verification Layers](#32-verification-layers)
+    - [3.3 Independence and Reference Quality](#33-independence-and-reference-quality)
+- [4. Verification Methodologies](#4-verification-methodologies)
+- [5. Control Catalogue](#5-control-catalogue)
+    - [5.1 Input Data Validation](#51-input-data-validation)
+    - [5.2 Data Transformation Verification](#52-data-transformation-verification)
+    - [5.3 Model Implementation Verification](#53-model-implementation-verification)
+         - [5.3.1 Native Decision Tree Reconstruction and Model Inference Verification](#531-native-decision-tree-reconstruction-and-model-inference-verification)
+    - [5.4 Financial Calculation Verification](#54-financial-calculation-verification)
+    - [5.5 General Ledger Reconciliation](#55-general-ledger-reconciliation)
     - [5.6 Instrument Fact Report (IFR)](#56-instrument-fact-report-ifr)
     - [5.7 Risk-Weighted Assets (RWA)](#57-risk-weighted-assets-rwa)
     - [5.8 Comprehensive Capital Analysis and Review (CCAR)](#58-comprehensive-capital-analysis-and-review-ccar)
-    - [5.9 Pipeline execution integrity](#59-pipeline-execution-integrity)
-    - [5.10 Data lineage and reproducibility](#510-data-lineage-and-reproducibility)
-- [6. Computational verification framework](#6-computational-verification-framework)
-    - [6.1 Library architecture](#61-library-architecture)
-    - [6.2 Key alignment and comparison](#62-key-alignment-and-comparison)
-    - [6.3 Acceptance criteria and tolerances](#63-acceptance-criteria-and-tolerances)
-    - [6.4 Execution and integration strategy](#64-execution-and-integration-strategy)
-- [7. Assessment of existing application controls](#7-assessment-of-existing-application-controls)
-    - [7.1 Control identification and design assessment](#71-control-identification-and-design-assessment)
-    - [7.2 Operating effectiveness testing](#72-operating-effectiveness-testing)
-- [8. Control inventory and traceability](#8-control-inventory-and-traceability)
-    - [Initial inventory template](#initial-inventory-template)
-- [9. Evidence and discrepancy management](#9-evidence-and-discrepancy-management)
-    - [9.1 Verification result](#91-verification-result)
-    - [9.2 Result interpretation](#92-result-interpretation)
-    - [9.3 Investigation and remediation](#93-investigation-and-remediation)
-    - [9.4 Evidence management](#94-evidence-management)
-- [10. Implementation roadmap](#10-implementation-roadmap)
-- [11. Implementation considerations](#11-implementation-considerations)
-- [12. Reference frameworks](#12-reference-frameworks)
+    - [5.9 Pipeline Execution Integrity](#59-pipeline-execution-integrity)
+    - [5.10 Data Lineage and Reproducibility](#510-data-lineage-and-reproducibility)
+- [6. Computational Verification Framework](#6-computational-verification-framework)
+    - [6.1 Library Architecture](#61-library-architecture)
+    - [6.2 Key Alignment and Comparison](#62-key-alignment-and-comparison)
+    - [6.3 Acceptance Criteria and Tolerances](#63-acceptance-criteria-and-tolerances)
+    - [6.4 Execution and Integration Strategy](#64-execution-and-integration-strategy)
+- [7. Assessment of Existing Application Controls](#7-assessment-of-existing-application-controls)
+    - [7.1 Control Identification and Design Assessment](#71-control-identification-and-design-assessment)
+    - [7.2 Operating Effectiveness Testing](#72-operating-effectiveness-testing)
+- [8. Control Inventory and Traceability](#8-control-inventory-and-traceability)
+    - [Initial Inventory Template](#initial-inventory-template)
+- [9. Evidence and Discrepancy Management](#9-evidence-and-discrepancy-management)
+    - [9.1 Verification Result](#91-verification-result)
+    - [9.2 Result Interpretation](#92-result-interpretation)
+    - [9.3 Investigation and Remediation](#93-investigation-and-remediation)
+    - [9.4 Evidence Management](#94-evidence-management)
+- [10. Implementation Roadmap](#10-implementation-roadmap)
+- [11. Implementation Considerations](#11-implementation-considerations)
+- [12. Reference Frameworks](#12-reference-frameworks)
 
 ## 1. Purpose
 
@@ -64,7 +64,7 @@ The methodology prioritises independently reproducible evidence over subjective 
 
 The framework provides reusable computational components for independent reference implementations, automated verification, financial reconciliation, discrepancy analysis and audit evidence generation.
 
-## 2. Scope of verification
+## 2. Scope of Verification
 
 The framework encompasses the following verification domains, with processing dependencies and control boundaries defined by the application architecture and approved technical specifications.
 
@@ -81,9 +81,9 @@ The framework encompasses the following verification domains, with processing de
 | Pipeline execution integrity | Establish that all required processing stages execute completely and consistently. |
 | Data lineage and reproducibility | Establish that outputs can be traced to their inputs, logic, configuration and execution context. |
 
-## 3. Verification architecture
+## 3. Verification Architecture
 
-### 3.1 Independent computational verification
+### 3.1 Independent Computational Verification
 
 The production implementation and an independently developed reference implementation are evaluated against the same approved requirements and equivalent input data. Their outputs are aligned and compared using defined verification criteria.
 
@@ -119,7 +119,7 @@ The reference implementation serves as an independent computational benchmark, n
 
 Where identical source inputs cannot be supplied directly, differences in input snapshots, effective dates, configuration versions, precision and preprocessing must be reconciled before drawing conclusions.
 
-### 3.2 Verification layers
+### 3.2 Verification Layers
 
 Verification should be performed at multiple levels to isolate the origin of discrepancies.
 
@@ -132,7 +132,7 @@ Verification should be performed at multiple levels to isolate the origin of dis
 
 A successful pipeline execution does not, by itself, establish computational correctness. Similarly, agreement at an aggregate level does not establish the correctness of individual records, because offsetting errors may conceal discrepancies.
 
-### 3.3 Independence and reference quality
+### 3.3 Independence and Reference Quality
 
 - Develop the reference logic from the requirements rather than by translating or importing production calculation functions.
 - Establish the authority and effective version of specifications, parameter files, mappings and reporting instructions.
@@ -143,7 +143,7 @@ A successful pipeline execution does not, by itself, establish computational cor
 
 Computational independence refers to the separation of reference and production calculation logic. The methodology provides verification evidence to support the institution’s established model validation, internal audit and regulatory compliance functions, with organisational independence governed by the applicable policies.
 
-## 4. Verification methodologies
+## 4. Verification Methodologies
 
 | Methodology | Application |
 | --- | --- |
@@ -158,11 +158,11 @@ Computational independence refers to the separation of reference and production 
 
 These techniques are complementary. No single technique establishes correctness for every input, and mathematical properties must be supported by the relevant specification.
 
-## 5. Control catalogue
+## 5. Control Catalogue
 
 The control catalogue defines verification objectives and procedures across the application’s computational and reporting domains. For each applicable control, the control inventory records the corresponding requirements, ownership, implementation and supporting evidence as these are established.
 
-### 5.1 Input data validation
+### 5.1 Input Data Validation
 
 | ID | Control | Verification procedure |
 | --- | --- | --- |
@@ -173,7 +173,7 @@ The control catalogue defines verification objectives and procedures across the 
 | DQ-05 | Referential integrity | Identify records without valid references to required instruments, accounts, counterparties or lookup tables. |
 | DQ-06 | Temporal consistency | Verify reporting dates, effective dates, snapshot alignment and data freshness. |
 
-### 5.2 Data transformation verification
+### 5.2 Data Transformation Verification
 
 | ID | Control | Verification procedure |
 | --- | --- | --- |
@@ -184,7 +184,7 @@ The control catalogue defines verification objectives and procedures across the 
 | TRN-05 | Temporal transformations | Test lookback windows, month offsets, reporting cut-offs and date boundary conditions. |
 | TRN-06 | Numerical and missing-value consistency | Verify conversions, precision, rounding, null handling and default values at the specified stages. |
 
-### 5.3 Model implementation verification
+### 5.3 Model Implementation Verification
 
 The primary objective is to establish implementation fidelity: given the specified inputs and approved model parameters, does production reproduce the intended inference result?
 
@@ -201,7 +201,7 @@ This is distinct from assessing the model's statistical validity, predictive per
 | MDL-07 | Independent inference | Compare production outputs with independently calculated scores, probabilities or other risk parameters. |
 | MDL-08 | Post-model adjustments | Verify prescribed transformations, overrides, calibrations, floors and caps, where applicable. |
 
-###  5.3.1 Decision tree reconstruction and verification
+### 5.3.1 Native Decision Tree Reconstruction and Model Inference Verification
 
 >**Design Philosophy:**<br>
 > Model reconstruction without model training.
@@ -212,12 +212,15 @@ Cython implementation, is exported into a flattened configuration table,
 its decision rules may be preserved without its native computational
 structure. Reconstruct its decision hierarchy and restore its native
 tree representation to enable independent inference through **native tree
-traversal**, rather than performing repeated row-wise `DataFrame` iterations
-and nested conditional rule evaluations during inference.
+traversal**, rather than performing repeated row-wise `DataFrame` iterations.
+and nested conditional rule evaluations during inference; with worst-case time complexities of $O(nh)$ versus $O(nfm)$,
+respectively, where $n$ is the number of observations, $h$ is the
+tree depth, $f$ is the number of features evaluated per observation,
+and $m$ is the number of candidate operators.
 
 Where the reconstructed hierarchy is compatible with `scikit-learn`'s tree representation, directly instantiate its internal [`sklearn.tree._tree.Tree`](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx#L691-L1533) class. This enables native tree traversal without model retraining, reproducing its mathematical mechanisms rather than duplicating the production implementation logic.
 
-#### Reconstruction architecture
+#### Reconstruction Architecture
 
 ```mermaid
 flowchart TD
@@ -248,7 +251,7 @@ The reconstruction process comprises:
 5. Construct the internal tree representation and instantiate the `Tree` object.
 6. Perform independent inference using `scikit-learn`'s native tree traversal mechanism.
 
-#### Internal tree representation
+#### Internal Tree Representation
 
 `Scikit-learn` represents a fitted decision tree through indexed node structures and associated prediction values. Its internal tree object exposes the following attributes:
 
@@ -267,7 +270,7 @@ The reconstruction process comprises:
 
 The indexed node representation encodes the topology and computational structure of the fitted model, enabling selective traversal from the root node to a terminal node.
 
-#### Native tree instantiation
+#### Native Tree Instantiation
 
 The reconstructed hierarchy can be converted into the internal state required by `scikit-learn`'s [`Tree`]((https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx#L691-L1533)) class.
 
@@ -289,13 +292,13 @@ The reconstructed state must conform to the internal schema of the installed `sc
 
 No call to `fit()` is required when the complete and valid inference state can be reconstructed. The process restores an existing fitted model rather than learning its structure or parameters from training data.
 
-#### Implementation considerations
+#### Implementation Considerations
 
 As `Tree` is an internal `scikit-learn` class, its version, state representation and numerical conventions must be controlled to ensure compatibility and reproducibility; therefore the minor release (`==X.Y.*`) in `pyproject.toml` must be pinned and the exact resolved patch version in the dependency lockfile retained.
 
 Where the configuration does not preserve sufficient structural information, or its decision semantics cannot be faithfully represented by `scikit-learn`'s internal tree structure, implement and validate the specified decision-table semantics directly.
 
-#### Model verification
+#### Model Verification
 
 1. Select the corresponding model and configuration versions.
 2. Construct test inputs covering decision paths, threshold boundaries, missing values and exceptional conditions.
@@ -305,7 +308,7 @@ Where the configuration does not preserve sufficient structural information, or 
 Representative historical observations may supplement synthetic test inputs where available.
 Where thresholds are represented in floating-point form, boundary inputs must respect the specified input precision and rounding conventions. Where variables are discrete, adjacent valid values should be used.
 
-### 5.4 Financial calculation verification
+### 5.4 Financial Calculation Verification
 
 | ID | Control | Verification procedure |
 | --- | --- | --- |
@@ -314,7 +317,7 @@ Where thresholds are represented in floating-point form, boundary inputs must re
 | FIN-03 | Conditional adjustments | Verify specified exceptions, adjustments, floors, caps and precedence. |
 | FIN-04 | Aggregation integrity | Independently aggregate eligible components and identify offsetting errors or omitted amounts. |
 
-### 5.5 General Ledger reconciliation
+### 5.5 General Ledger Reconciliation
 
 The objective is to reconcile the appropriate financial quantities with authoritative GL records at an agreed reporting grain, without assuming that all operational and accounting datasets must match without adjustments.
 
@@ -367,7 +370,7 @@ These controls concern the application's in-scope contributions to stress-testin
 | CCAR-05 | Reporting instructions | Map output fields, dimensions and units to the approved applicable reporting specifications. |
 | CCAR-06 | Cross-report reconciliation | Reconcile values across compatible reports and document legitimate population, timing or methodology differences. |
 
-### 5.9 Pipeline execution integrity
+### 5.9 Pipeline Execution Integrity
 
 | ID | Control | Verification procedure |
 | --- | --- | --- |
@@ -379,7 +382,7 @@ These controls concern the application's in-scope contributions to stress-testin
 | EXE-06 | Version consistency | Verify that dependent tasks use compatible sources, configurations, code versions and model artefacts. |
 | EXE-07 | Execution traceability | Link run identifiers, task attempts, input and output snapshots, timestamps and processing manifests. |
 
-### 5.10 Data lineage and reproducibility
+### 5.10 Data Lineage and Reproducibility
 
 | ID | Control | Verification procedure |
 | --- | --- | --- |
@@ -388,11 +391,11 @@ These controls concern the application's in-scope contributions to stress-testin
 | LIN-03 | Reproducibility | Re-execute selected computations using equivalent versioned inputs and compare results within approved criteria. |
 | LIN-04 | Change traceability | Link changes in computation and control behaviour to approved changes, tests and execution evidence. |
 
-## 6. Computational verification framework
+## 6. Computational Verification Framework
 
 The library is designed to separate financial and mathematical computation from data access, comparison, orchestration and evidence generation, enabling reusable and independently testable verification components.
 
-### 6.1 Library architecture
+### 6.1 Library Architecture
 
 ```mermaid
 flowchart TD
@@ -446,7 +449,7 @@ Computational kernels should be testable without production infrastructure. Colu
 
 Performance benchmarking may be conducted separately where useful; faster execution is not evidence of a correct financial computation.
 
-### 6.2 Key alignment and comparison
+### 6.2 Key Alignment and Comparison
 
 1. Confirm the population, grain, comparison keys and units.
 2. Check key validity and multiplicity independently on both datasets before joining.
@@ -457,7 +460,7 @@ Performance benchmarking may be conducted separately where useful; faster execut
 
 A control must not pass solely because a comparison produced no rows.
 
-### 6.3 Acceptance criteria and tolerances
+### 6.3 Acceptance Criteria and Tolerances
 
 | Value type | Comparison methodology |
 | --- | --- |
@@ -479,7 +482,7 @@ A matched, valid numerical record passes this example criterion when the absolut
 
 Materiality and numerical tolerance are distinct concepts. A numerically small difference can still reveal a systematic defect, and individually small discrepancies may become material in aggregate.
 
-### 6.4 Execution and integration strategy
+### 6.4 Execution and Integration Strategy
 
 The verification library defines what is verified and how evidence is produced. Where, when and how the library is executed are implementation decisions to be made according to control objectives, data availability, computational cost and organisational requirements.
 
@@ -497,7 +500,7 @@ For CI integration, identify which tests are appropriate as automated quality ga
 
 The execution environment, triggers, frequency, access permissions, resource allocation, evidence retention and any release or publication gating should be determined per control. The same verification logic should be reusable across execution contexts, without requiring a particular CI provider, orchestration platform or deployment environment.
 
-## 7. Assessment of existing application controls
+## 7. Assessment of Existing Application Controls
 
 Verification of outputs and assessment of controls should remain separate.
 
@@ -530,7 +533,7 @@ flowchart TD
     classDef violet fill:#352e50,stroke:#ad9afb,color:#d9d0ff,stroke-width:1px
 ```
 
-### 7.1 Control identification and design assessment
+### 7.1 Control Identification and Design Assessment
 
 For each expected control:
 
@@ -541,7 +544,7 @@ For each expected control:
 - Verify the required action on failure: alert, reject, quarantine, block publication, escalate or another approved response.
 - Determine whether the control produces sufficient retained evidence.
 
-### 7.2 Operating effectiveness testing
+### 7.2 Operating Effectiveness Testing
 
 Review relevant historical execution evidence across the agreed assessment period and select test cases covering both normal and exceptional conditions.
 
@@ -561,7 +564,7 @@ Do not inject faults into production or alter live financial outputs without exp
 
 A successful negative test establishes behaviour for the tested case only; it does not establish operating effectiveness over an entire historical period.
 
-## 8. Control inventory and traceability
+## 8. Control Inventory and Traceability
 
 The control inventory is the primary record connecting requirements, existing application controls, independent verification and evidence.
 
@@ -581,7 +584,7 @@ The control inventory is the primary record connecting requirements, existing ap
 | Evidence and findings | Run identifiers, results, discrepancies and supporting artefacts |
 | Remediation | Issue reference, owner, target date and retest status |
 
-### Initial inventory template
+### Initial Inventory Template
 
 The example entries illustrate the structure; no existing implementation has been confirmed.
 
@@ -595,9 +598,9 @@ The example entries illustrate the structure; no existing implementation has bee
 | CCAR-02 | Projection completeness | TBD | To investigate | Pending | Not assessed |
 | EXE-02 | Partition completeness | TBD | To investigate | Pending | Not assessed |
 
-## 9. Evidence and discrepancy management
+## 9. Evidence and Discrepancy Management
 
-### 9.1 Verification result
+### 9.1 Verification Result
 
 Each execution should generate a structured result containing, at minimum:
 
@@ -612,7 +615,7 @@ Each execution should generate a structured result containing, at minimum:
 
 Record-level details should retain the relevant key, expected and actual value, deviation or mismatch category, applicable tolerance and traceability references.
 
-### 9.2 Result interpretation
+### 9.2 Result Interpretation
 
 | Result | Interpretation |
 | --- | --- |
@@ -626,7 +629,7 @@ Verification errors, unavailable evidence and excluded populations must not be c
 
 These run-level statuses are separate from conclusions about control design and operating effectiveness.
 
-### 9.3 Investigation and remediation
+### 9.3 Investigation and Remediation
 
 ```mermaid
 flowchart TD
@@ -656,13 +659,13 @@ Potential root causes include source-data defects, inconsistent input snapshots,
 
 Retain both the original finding and subsequent investigation outcomes. A legitimate, approved reconciliation adjustment should remain distinguishable from an unexplained discrepancy.
 
-### 9.4 Evidence management
+### 9.4 Evidence Management
 
 Store evidence in approved environments, subject to organisational access controls, retention requirements and data-classification policies. Minimise exposure of sensitive instrument, customer and financial data.
 
 Where practical, retain immutable version references to authoritative artefacts instead of unnecessary copies of sensitive datasets. Evidence must remain sufficient for an authorised reviewer to reproduce or independently evaluate the relevant conclusion.
 
-## 10. Implementation roadmap
+## 10. Implementation Roadmap
 
 | Phase | Activities | Deliverable |
 | --- | --- | --- |
@@ -676,7 +679,7 @@ Where practical, retain immutable version references to authoritative artefacts 
 
 Prioritise controls by potential impact, applicability, existing evidence quality and feasibility. Implementation begins with establishing the verification scope and existing control coverage, followed by independent computational verification and incremental expansion across downstream processes.
 
-## 11. Implementation considerations
+## 11. Implementation Considerations
 
 Implementation is governed by the following application-specific requirements and configuration decisions:
 
@@ -690,7 +693,7 @@ Implementation is governed by the following application-specific requirements an
 - Execution triggers, frequency, quality gates, failure responses and evidence availability.
 - Security, access, evidence retention and organisational independence requirements.
 
-## 12. Reference frameworks
+## 12. Reference Frameworks
 
 The following public frameworks provide relevant context. Applicability depends on the regulated entity, jurisdiction, reporting obligation and effective date. Internal policies, approved model documentation and applicable reporting instructions govern the specific control requirements.
 
