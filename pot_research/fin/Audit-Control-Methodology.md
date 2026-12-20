@@ -206,9 +206,9 @@ This is distinct from assessing the model's statistical validity, predictive per
 >**Design Philosophy:**<br>
 > Model reconstruction without model training.
 
-When a fitted decision tree, originally represented using native node structures with C-level pointer-based traversal (`sklearn/tree/_tree.pyx`), is exported into a flattened configuration table, reconstruct its decision hierarchy and restore its computational representation for independent inference.
+When a fitted decision tree, originally represented using native node structures with C-level pointer-based traversal in [`sklearn/tree/_tree.pyx`](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx)'s Cython implementation, is exported into a flattened configuration table, reconstruct its decision hierarchy and restore its computational representation for independent inference.
 
-Where the reconstructed hierarchy is compatible with `scikit-learn`'s tree representation, directly instantiate its internal `sklearn.tree._tree.Tree` class. This enables native tree traversal without retraining the model or replicating the production implementation.
+Where the reconstructed hierarchy is compatible with `scikit-learn`'s tree representation, directly instantiate its internal [`sklearn.tree._tree.Tree`](https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx#L691-L1533) class. This enables native tree traversal without model retraining, reproducing its mathematical mechanisms rather than duplicating the production implementation logic.
 
 ##### Reconstruction architecture
 
@@ -234,7 +234,7 @@ flowchart TD
 
 The reconstruction process comprises:
 
-1. Deserialise the approved model configuration.
+1. Deserialise the model configuration.
 2. Reconstruct the decision hierarchy from the flattened conditions.
 3. Resolve feature indices, comparison thresholds, branch relationships, missing-value semantics and terminal values.
 4. Validate the structural integrity and semantic equivalence of the reconstructed tree.
@@ -262,7 +262,7 @@ The indexed node representation encodes the topology and computational structure
 
 ##### Native tree instantiation
 
-The reconstructed hierarchy can be converted into the internal state required by `scikit-learn`'s `Tree` class.
+The reconstructed hierarchy can be converted into the internal state required by `scikit-learn`'s [`Tree`]((https://github.com/scikit-learn/scikit-learn/blob/main/sklearn/tree/_tree.pyx#L691-L1533)) class.
 
 *Conceptually:*
 
@@ -284,21 +284,18 @@ No call to `fit()` is required when the complete and valid inference state can b
 
 ##### Implementation considerations
 
-As `Tree` is an internal `scikit-learn` class, its version, state representation and numerical conventions must be controlled to ensure compatibility and reproducibility; therefore the minor release (`==X.Y.*`) in `pyproject.toml` must be pinned and the exact resolved patch version in the dependency lockfile be retained.
+As `Tree` is an internal `scikit-learn` class, its version, state representation and numerical conventions must be controlled to ensure compatibility and reproducibility; therefore the minor release (`==X.Y.*`) in `pyproject.toml` must be pinned and the exact resolved patch version in the dependency lockfile retained.
 
 Where the configuration does not preserve sufficient structural information, or its decision semantics cannot be faithfully represented by `scikit-learn`'s internal tree structure, implement and validate the specified decision-table semantics directly.
 
 ##### Model verification
 
-For each feasible condition or terminal path:
+1. Select the corresponding model and configuration versions.
+2. Construct test inputs covering decision paths, threshold boundaries, missing values and exceptional conditions.
+3. Execute identical inputs through the reference library and production implementation.
+4. Compare outputs and record discrepancies.
 
-1. Select approved configuration and model versions.
-2. Construct synthetic observations satisfying the path conditions, including threshold boundaries and exceptional inputs.
-3. Independently determine the expected branch, terminal value and subsequent assigned score from the approved specifications.
-4. Execute the same observations through the reconstructed reference model and the production model in an authorised test environment.
-5. Compare outcomes and record the relevant configuration row, expected path, reference output, production output and discrepancy.
-6. Supplement targeted tests with representative approved historical observations where available.
-
+Representative historical observations may supplement synthetic test inputs where available.
 Where thresholds are represented in floating-point form, boundary inputs must respect the specified input precision and rounding conventions. Where variables are discrete, adjacent valid values should be used.
 
 ### 5.4 Financial calculation verification
