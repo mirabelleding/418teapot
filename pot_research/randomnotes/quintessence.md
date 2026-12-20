@@ -1,3 +1,9 @@
+## Python Execution Timing
+
+Use `timeit` to measure execution time over repeated runs.
+
+- `timeit()` returns the total elapsed time for `number` executions.
+- `repeat()` returns elapsed times for multiple timing trials.
 
 ```python
 from timeit import repeat
@@ -20,8 +26,21 @@ elapsed = timeit(
 
 print(elapsed)
 ```
+## Bash Custom Functions
+
+Extend existing CLI commands with custom shortcuts while preserving their native functionality.
+
+Add the functions to `~/.bashrc` and reload the shell configuration:
+
 ```bash
-# Custom tree command
+source ~/.bashrc
+```
+
+### Tree
+
+`tree --clean` displays a directory tree respecting `.gitignore` and excluding common development artifacts.
+
+```bash
 tree() {
     if [[ "$1" == "--clean" ]]; then
         shift
@@ -30,8 +49,13 @@ tree() {
         command tree "$@"
     fi
 }
+```
 
-# Custom Ruff command
+### Ruff
+
+`ruff --sort-import` sorts and fixes Python imports without applying unrelated linting rules.
+
+```bash
 ruff() {
     if [[ "$1" == "--sort-import" ]]; then
         shift
@@ -41,3 +65,15 @@ ruff() {
     fi
 }
 ```
+
+## Markdown Preview Export
+
+Export the rendered Markdown preview as HTML, preserving the styling configured in VS Code.
+
+```bash
+code --install-extension jonlester.markdown-preview-export
+```
+
+Command Palette → `Markdown: Export Preview`
+
+By default, the exported HTML is saved to a temporary directory. Save a permanent copy if needed, or open it in a browser to print or export as PDF.
