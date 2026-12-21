@@ -213,7 +213,7 @@ its decision rules may be preserved without its native computational
 structure. Reconstruct its decision hierarchy and restore its native
 tree representation to enable independent inference through **native tree
 traversal**, rather than performing repeated row-wise `DataFrame` iterations.
-and nested conditional rule evaluations during inference; with worst-case time complexities of $O(nh)$ versus $O(nfm)$,
+and nested conditional rule evaluations during inference; with time complexities of $O(nh)$ versus $O(nfm)$,
 respectively, where $n$ is the number of observations, $h$ is the
 tree depth, $f$ is the number of features evaluated per observation,
 and $m$ is the number of candidate operators.
